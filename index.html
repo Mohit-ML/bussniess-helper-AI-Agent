@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Trading Agent</title>
+</head>
+<body>
+
+<h1>AI Business Agent</h1>
+
+<input id="symbol" placeholder="Enter stock (AAPL)">
+<button onclick="run()">Analyze</button>
+
+<pre id="output"></pre>
+
+<script>
+async function run() {
+    let s = document.getElementById("symbol").value;
+    let res = await fetch("http://localhost:8000/analyze?symbol=" + s);
+    let data = await res.json();
+    document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
